@@ -57,6 +57,8 @@ describe('security hardening checks', () => {
     assert.equal(shouldIgnorePath('certs/server.p12'), true);
     assert.equal(shouldIgnorePath('.npmrc'), true);
     assert.equal(shouldIgnorePath('credentials.json'), true);
+    assert.equal(shouldIgnorePath('__proto__/payload.js'), true);
+    assert.equal(shouldIgnorePath('constructor/evil.ts'), true);
   });
 
   it('rejects path-traversal or invalid GitHub owner/repo names', () => {

@@ -27,6 +27,9 @@ const IGNORED_DIRS = new Set([
   '.aws',
   '.ssh',
   '.gnupg',
+  '__proto__',
+  'constructor',
+  'prototype',
 ]);
 
 const IGNORED_FILENAMES = new Set([
