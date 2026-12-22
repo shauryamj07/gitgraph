@@ -16,8 +16,15 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const ADSENSE_CLIENT = (process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? '').trim();
+const SITE_URL =
+  (process.env.NEXT_PUBLIC_SITE_URL ?? '').trim().replace(/\/+$/, '') ||
+  'https://gitgraph-studio.vercel.app';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: '/',
+  },
   title: 'GitGraph — Interactive Codebase Architecture & Branch Diff Studio',
   description:
     'Turn any GitHub repository, local folder, or git branch diff into an interactive architecture diagram with live Mermaid v11 SVG, Shiki source inspection, and guided voice tours — 100% free.',
@@ -29,6 +36,7 @@ export const metadata: Metadata = {
     'react flow repo map',
   ],
   openGraph: {
+    url: SITE_URL,
     title: 'GitGraph — Codebase to Architecture Blueprint',
     description:
       'Visualize any GitHub repo, local folder, or PR branch diff into an interactive architecture studio in seconds.',

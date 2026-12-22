@@ -61,7 +61,7 @@ GitGraph includes one reserved single-card ad slot on the home page (`SponsorSlo
 
 1. **Google AdSense (fastest start after deploying):**
    - Set `NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-...` (also outputs the `<meta name="google-adsense-account">` tag automatically) and `NEXT_PUBLIC_ADSENSE_SLOT=...` in Vercel Environment Variables.
-2. **Carbon Ads (`hello@carbonads.net`, ~10k–50k+ monthly views):**
+2. **Carbon Ads (`support@buysellads.com`, ~10k–50k+ monthly views):**
    - Set `NEXT_PUBLIC_CARBON_SERVE=...` and `NEXT_PUBLIC_CARBON_PLACEMENT=gitgraphapp`.
 3. **EthicalAds (`ads@ethicalads.io`, privacy-first dev network):**
    - Set `NEXT_PUBLIC_ETHICALADS_PUBLISHER=...`.
