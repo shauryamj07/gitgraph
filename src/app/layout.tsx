@@ -15,7 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
 });
 
-const ADSENSE_CLIENT = (process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? '').trim();
+const ADSENSE_CLIENT =
+  (process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? '').trim() ||
+  'ca-pub-8761650728922594';
 const SITE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL ?? '').trim().replace(/\/+$/, '') ||
   'https://gitgraph-studio.vercel.app';
@@ -73,6 +75,16 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${archivo.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          id="gg-adsense-script"
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
+            ADSENSE_CLIENT
+          )}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="gg-table-bg font-sans antialiased">
         <TooltipProvider>
           {children}
