@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local launch checklist & promotional drafts (kept out of public repo)
+LAUNCH_CHECKLIST.md

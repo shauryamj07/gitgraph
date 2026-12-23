@@ -64,6 +64,23 @@ export const metadata: Metadata = {
   },
 };
 
+const JSON_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'GitGraph',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web, macOS, Windows, Linux',
+  url: SITE_URL,
+  description:
+    'Interactive architecture diagrams for any GitHub repo, local folder, or git branch diff with Shiki source inspection, Mermaid v13 live editing, and guided voice tours.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  sameAs: ['https://github.com/shauryamj07/gitgraph'],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -76,6 +93,10 @@ export default function RootLayout({
       className={`${archivo.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON_LD }}
+        />
         <script
           id="gg-adsense-script"
           async

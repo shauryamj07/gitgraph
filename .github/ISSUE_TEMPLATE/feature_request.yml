@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a language parser, layout improvement, export option, or provider enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the workflow or repository type where this would help.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should this work in GitGraph?
+    validations:
+      required: true

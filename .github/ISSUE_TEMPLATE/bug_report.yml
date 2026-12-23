@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug, rendering glitch, or API issue in GitGraph
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please share clear reproduction steps so we can fix it fast.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A concise description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: repo-or-mode
+    attributes:
+      label: Repository URL or Mode
+      description: e.g. owner/repo, Branch Diff (main...dev), or Local Folder
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. Open GitGraph
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did this happen?
+      options:
+        - Live Site (gitgraph-studio.vercel.app)
+        - Local Dev (npm run dev)
+        - Self-Hosted Vercel
+    validations:
+      required: true
