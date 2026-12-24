@@ -11,19 +11,22 @@ export const size = {
 };
 export const contentType = 'image/png';
 
-let cachedScreenshotDataUri: string | null = null;
+let cachedAssets: { canvas: string; drawer: string } | null = null;
 
-function getRealScreenshotDataUri(): string {
-  if (cachedScreenshotDataUri) return cachedScreenshotDataUri;
-  const imgBuffer = readFileSync(
-    join(process.cwd(), 'assets', 'canvas-preview.png')
-  );
-  cachedScreenshotDataUri = `data:image/png;base64,${imgBuffer.toString('base64')}`;
-  return cachedScreenshotDataUri;
+function getRealAssets(): { canvas: string; drawer: string } {
+  if (cachedAssets) return cachedAssets;
+  const assetsDir = join(process.cwd(), 'assets');
+  const canvasBuf = readFileSync(join(assetsDir, 'canvas-crop.png'));
+  const drawerBuf = readFileSync(join(assetsDir, 'drawer-crop.png'));
+  cachedAssets = {
+    canvas: `data:image/png;base64,${canvasBuf.toString('base64')}`,
+    drawer: `data:image/png;base64,${drawerBuf.toString('base64')}`,
+  };
+  return cachedAssets;
 }
 
 export default function OpenGraphImage() {
-  const screenshotSrc = getRealScreenshotDataUri();
+  const { canvas, drawer } = getRealAssets();
 
   return new ImageResponse(
     (
@@ -32,114 +35,130 @@ export default function OpenGraphImage() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          backgroundColor: '#09090b',
-          backgroundImage:
-            'radial-gradient(circle at 50% 0%, rgba(59,130,246,0.22), transparent 58%)',
+          flexDirection: 'row',
+          alignItems: 'stretch',
+          backgroundColor: '#07090e',
           color: '#fafafa',
-          padding: '24px 36px 0 36px',
           fontFamily: 'sans-serif',
         }}
       >
-        {/* Clean Top Header Row (no fake window dots) */}
+        {/* Left Column: Crisp Brand Header + Real 101% Zoom Canvas */}
         <div
           style={{
             display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'center',
+            flexDirection: 'column',
             justifyContent: 'space-between',
-            width: '1128px',
+            width: '908px',
+            height: '630px',
+            backgroundColor: '#07090e',
+            backgroundImage:
+              'radial-gradient(circle at 18% 0%, rgba(59,130,246,0.22), transparent 55%)',
           }}
         >
+          {/* High-Contrast Developer Headline */}
           <div
             style={{
               display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: '14px',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              height: '164px',
+              padding: '24px 32px 16px 32px',
+              gap: '10px',
+              borderBottom: '1px solid #1e2433',
             }}
           >
-            <span
+            <div
               style={{
-                fontSize: '32px',
-                fontWeight: 800,
-                letterSpacing: '-0.03em',
-                color: '#ffffff',
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: '14px',
               }}
             >
-              GitGraph
+              <span
+                style={{
+                  fontSize: '42px',
+                  fontWeight: 800,
+                  letterSpacing: '-0.03em',
+                  color: '#ffffff',
+                }}
+              >
+                GitGraph
+              </span>
+              <span
+                style={{
+                  fontSize: '15px',
+                  fontWeight: 700,
+                  color: '#60a5fa',
+                  backgroundColor: 'rgba(59, 130, 246, 0.16)',
+                  border: '1px solid rgba(59, 130, 246, 0.4)',
+                  padding: '5px 12px',
+                  borderRadius: '999px',
+                }}
+              >
+                MIT · $0 Open Source
+              </span>
+            </div>
+
+            <span
+              style={{
+                fontSize: '23px',
+                fontWeight: 600,
+                letterSpacing: '-0.01em',
+                color: '#e2e8f0',
+              }}
+            >
+              Interactive architecture maps &amp; branch diffs for any repo.
             </span>
+
             <span
               style={{
-                fontSize: '14px',
-                fontWeight: 700,
-                color: '#60a5fa',
-                backgroundColor: 'rgba(59, 130, 246, 0.14)',
-                border: '1px solid rgba(59, 130, 246, 0.35)',
-                padding: '4px 10px',
-                borderRadius: '999px',
+                fontSize: '16px',
+                color: '#94a3b8',
               }}
             >
-              Open Source · $0
-            </span>
-            <span
-              style={{
-                fontSize: '18px',
-                color: '#a1a1aa',
-              }}
-            >
-              Repo, local folder &amp; branch-diff architecture studio
+              GitHub URL · Local Folder · Dagre + React Flow · Mermaid v13 ·
+              Shiki Code Drawer · Voice Tour
             </span>
           </div>
 
+          {/* Real Zoomed Canvas (native aspect 980x490 -> 908x454, ~0.93x crisp!) */}
           <div
             style={{
               display: 'flex',
-              flexDirection: 'row',
-              gap: '8px',
+              width: '908px',
+              height: '466px',
+              alignItems: 'flex-start',
+              justifyContent: 'center',
+              overflow: 'hidden',
+              backgroundColor: '#07090e',
             }}
           >
-            {['React Flow', 'Mermaid v13', 'Shiki'].map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  color: '#e4e4e7',
-                  backgroundColor: '#141418',
-                  border: '1px solid #27272a',
-                  borderRadius: '8px',
-                  padding: '6px 11px',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
+            <img
+              alt="GitGraph interactive architecture canvas"
+              src={canvas}
+              width={908}
+              height={454}
+            />
           </div>
         </div>
 
-        {/* Full Uncropped Real Studio Screenshot */}
+        {/* Right Column: Real 1:1 Shiki Code Drawer */}
         <div
           style={{
             display: 'flex',
-            width: '940px',
-            height: '529px',
+            width: '292px',
+            height: '630px',
+            borderLeft: '1px solid #272e3f',
+            backgroundColor: '#0d111a',
             overflow: 'hidden',
-            borderTopLeftRadius: '14px',
-            borderTopRightRadius: '14px',
-            borderTop: '1px solid #27272a',
-            borderLeft: '1px solid #27272a',
-            borderRight: '1px solid #27272a',
-            backgroundColor: '#0f1219',
           }}
         >
           <img
-            alt="GitGraph Interactive Architecture Studio"
-            src={screenshotSrc}
-            width={940}
-            height={529}
+            alt="GitGraph Shiki syntax-highlighted code drawer"
+            src={drawer}
+            width={292}
+            height={630}
           />
         </div>
       </div>
