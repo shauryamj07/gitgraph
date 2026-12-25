@@ -14,9 +14,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
 });
 
-const ADSENSE_CLIENT =
-  (process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? '').trim() ||
-  'ca-pub-8761650728922594';
+const ADSENSE_CLIENT = (process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? '').trim();
 const SITE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL ?? '').trim().replace(/\/+$/, '') ||
   'https://gitgraph-studio.vercel.app';
@@ -96,14 +94,16 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON_LD }}
         />
-        <script
-          id="gg-adsense-script"
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
-            ADSENSE_CLIENT
-          )}`}
-          crossOrigin="anonymous"
-        />
+        {ADSENSE_CLIENT ? (
+          <script
+            id="gg-adsense-script"
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
+              ADSENSE_CLIENT
+            )}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
       </head>
       <body className="gg-table-bg font-sans antialiased">
         {children}
