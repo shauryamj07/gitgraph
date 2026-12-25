@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Archivo, JetBrains_Mono } from 'next/font/google';
 import { Toaster } from '@/components/ui/sonner';
-import { TooltipProvider } from '@/components/ui/tooltip';
 import './globals.css';
 
 const archivo = Archivo({
@@ -107,10 +106,8 @@ export default function RootLayout({
         />
       </head>
       <body className="gg-table-bg font-sans antialiased">
-        <TooltipProvider>
-          {children}
-          <Toaster richColors position="bottom-right" />
-        </TooltipProvider>
+        {children}
+        <Toaster richColors position="bottom-right" />
       </body>
     </html>
   );
