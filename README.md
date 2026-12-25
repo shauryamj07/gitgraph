@@ -33,12 +33,14 @@
 
 ### Try a Live Repo in One Click
 
+Shortcut: visit **`https://gitgraph-studio.vercel.app/<owner>/<repo>`** directly for any public GitHub repository!
+
 | Repository | Explore Immediately |
 | :--- | :--- |
-| **`vercel/ai`** | [Open Architecture Map →](https://gitgraph-studio.vercel.app/?repo=vercel/ai) |
-| **`fastapi/fastapi`** | [Open Architecture Map →](https://gitgraph-studio.vercel.app/?repo=fastapi/fastapi) |
-| **`facebook/react`** | [Open Architecture Map →](https://gitgraph-studio.vercel.app/?repo=facebook/react) |
-| **`shadcn-ui/ui`** | [Open Architecture Map →](https://gitgraph-studio.vercel.app/?repo=shadcn-ui/ui) |
+| **`vercel/ai`** | [gitgraph-studio.vercel.app/vercel/ai →](https://gitgraph-studio.vercel.app/vercel/ai) |
+| **`fastapi/fastapi`** | [gitgraph-studio.vercel.app/fastapi/fastapi →](https://gitgraph-studio.vercel.app/fastapi/fastapi) |
+| **`facebook/react`** | [gitgraph-studio.vercel.app/facebook/react →](https://gitgraph-studio.vercel.app/facebook/react) |
+| **`shadcn-ui/ui`** | [gitgraph-studio.vercel.app/shadcn-ui/ui →](https://gitgraph-studio.vercel.app/shadcn-ui/ui) |
 
 ---
 

@@ -528,11 +528,40 @@ function DiagramCanvasInner({
   ]);
 
   const fitKey = `${repoName}:${nodes.map((n) => n.id).join(',')}:${direction}`;
+  const layoutedNodesRef = useRef(layouted.flowNodes);
+  layoutedNodesRef.current = layouted.flowNodes;
 
   useEffect(() => {
     if (!nodesInitialized || hasFittedKeyRef.current === fitKey) return;
     hasFittedKeyRef.current = fitKey;
     const timer = window.setTimeout(() => {
+      if (typeof window !== 'undefined' && window.innerWidth < 640) {
+        const archNodes = layoutedNodesRef.current.filter(
+          (n) => n.type === 'architectureNode'
+        );
+        const entry =
+          archNodes.reduce<(typeof archNodes)[number] | undefined>(
+            (best, curr) => {
+              if (!best) return curr;
+              return curr.position.y < best.position.y ||
+                (curr.position.y === best.position.y &&
+                  curr.position.x < best.position.x)
+                ? curr
+                : best;
+            },
+            undefined
+          ) ?? archNodes[0];
+
+        if (entry) {
+          void reactFlowRef.current.setCenter(
+            entry.position.x + NODE_WIDTH / 2,
+            entry.position.y + NODE_HEIGHT + 56,
+            { zoom: 0.68, duration: 200 }
+          );
+          return;
+        }
+      }
+
       void reactFlowRef.current.fitView({
         padding: 0.16,
         maxZoom: 1.0,
@@ -541,9 +570,6 @@ function DiagramCanvasInner({
     }, 50);
     return () => window.clearTimeout(timer);
   }, [nodesInitialized, fitKey]);
-
-  const layoutedNodesRef = useRef(layouted.flowNodes);
-  layoutedNodesRef.current = layouted.flowNodes;
 
   useEffect(() => {
     const centerKey = activeTourNodeId
