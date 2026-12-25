@@ -32,7 +32,7 @@ ${PRESET_FOCUS[effectivePreset]}${focusInstruction}
 REQUIRED JSON SCHEMA:
 {
   "repoSummary": "2-sentence plain-English overview of the repository (or architectural summary of changes in diff mode).",
-  "mermaidCode": "Valid Mermaid v11 flowchart TD string using strictly alphanumeric node IDs (N1, N2, N3...) and double-quoted labels without nested double quotes or parentheses, e.g.:\\nflowchart TD\\n  N1[\\"Next.js UI\\"] -->|POST /api/generate| N2[\\"AI Router\\"]",
+  "mermaidCode": "Valid Mermaid v13 flowchart TD string using strictly alphanumeric node IDs (N1, N2, N3...) and double-quoted labels without nested double quotes or parentheses, e.g.:\\nflowchart TD\\n  N1[\\"Next.js UI\\"] -->|POST /api/generate| N2[\\"AI Router\\"]",
   "nodes": [
     {
       "id": "N1",
@@ -73,8 +73,8 @@ export function buildRepairPrompt(
   mermaidCode: string,
   errorMessage: string
 ): string {
-  return `You are a Mermaid v11 syntax repair tool.
-Fix the Mermaid flowchart below so it parses cleanly in Mermaid v11+.
+  return `You are a Mermaid v13 syntax repair tool.
+Fix the Mermaid flowchart below so it parses cleanly in Mermaid v13+.
 
 EXACT PARSER ERROR:
 ${errorMessage}

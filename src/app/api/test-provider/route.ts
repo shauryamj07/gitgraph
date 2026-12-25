@@ -82,7 +82,9 @@ export async function POST(request: Request) {
       message: `Connected to ${target.label} (${target.model})`,
     });
   } catch (err) {
-    const rawMsg = err instanceof Error ? err.message : 'Connection test failed.';
+    const rawMsg = redactSecrets(
+      err instanceof Error ? err.message : 'Connection test failed.'
+    );
     const friendly =
       rawMsg.toLowerCase().includes('fetch failed') ||
       rawMsg.toLowerCase().includes('econnrefused') ||

@@ -292,7 +292,7 @@ export function MermaidSplitView({
       <div className="relative flex min-h-[340px] flex-col overflow-hidden bg-background lg:col-span-8">
         <div className="flex items-center justify-between border-b border-border bg-card px-3 py-2">
           <span className="text-xs font-medium text-muted-foreground">
-            Mermaid v11 SVG Preview
+            Mermaid v13 SVG Preview
           </span>
           <div className="flex items-center gap-1">
             <Button
@@ -401,15 +401,21 @@ export function MermaidSplitView({
           className="flex-1 cursor-grab overflow-auto bg-background p-3 active:cursor-grabbing sm:p-6"
         >
           <div className="mx-auto w-fit rounded-xl border border-border bg-card p-3 shadow-sm sm:p-6">
-            <div
-              ref={svgRef}
-              style={{
-                width: Math.round(svgNaturalSize.w * zoom),
-                height: Math.round(svgNaturalSize.h * zoom),
-              }}
-              className="transition-[width,height] duration-150 ease-out [&_svg]:block [&_svg]:h-full [&_svg]:w-full [&_svg]:!max-w-none"
-              dangerouslySetInnerHTML={svgInnerHtml}
-            />
+            {!svgMarkup && !parseError ? (
+              <div className="flex h-[240px] w-[320px] items-center justify-center font-mono text-xs text-muted-foreground sm:w-[480px]">
+                Rendering Mermaid diagram…
+              </div>
+            ) : (
+              <div
+                ref={svgRef}
+                style={{
+                  width: Math.round(svgNaturalSize.w * zoom),
+                  height: Math.round(svgNaturalSize.h * zoom),
+                }}
+                className="transition-[width,height] duration-150 ease-out [&_svg]:block [&_svg]:h-full [&_svg]:w-full [&_svg]:!max-w-none"
+                dangerouslySetInnerHTML={svgInnerHtml}
+              />
+            )}
           </div>
         </div>
       </div>

@@ -316,7 +316,7 @@ export function CommandBar({
         </div>
 
         {/* Right: Clean Segmented View Switcher & Studio Utilities */}
-        <div className="flex w-full min-w-0 items-center gap-1.5 overflow-x-auto pb-0.5 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-1.5 sm:w-auto">
           <div
             role="tablist"
             aria-label="Diagram view"

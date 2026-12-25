@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   title: 'GitGraph — Interactive Codebase Architecture & Branch Diff Studio',
   description:
-    'Turn any GitHub repository, local folder, or git branch diff into an interactive architecture diagram with live Mermaid v11 SVG, Shiki source inspection, and guided voice tours — 100% free.',
+    'Turn any GitHub repository, local folder, or git branch diff into an interactive architecture diagram with live Mermaid v13 SVG, Shiki source inspection, and guided voice tours — 100% free.',
   keywords: [
     'github architecture diagram',
     'codebase visualizer',
@@ -107,7 +107,7 @@ export default function RootLayout({
       </head>
       <body className="gg-table-bg font-sans antialiased">
         {children}
-        <Toaster richColors position="bottom-right" />
+        <Toaster richColors position="top-center" />
       </body>
     </html>
   );

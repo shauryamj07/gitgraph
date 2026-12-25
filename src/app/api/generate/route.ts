@@ -4,6 +4,7 @@ import {
   extractJsonObject,
   invokeWithAutoFallback,
   normalizeGeneratedDiagram,
+  redactSecrets,
   sanitizeSafeRecord,
 } from '@/lib/providers';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
@@ -84,8 +85,9 @@ export async function POST(request: Request) {
       return NextResponse.json(fallbackDiagram);
     }
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : 'Failed to generate diagram.';
+    const message = redactSecrets(
+      err instanceof Error ? err.message : 'Failed to generate diagram.'
+    );
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

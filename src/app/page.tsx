@@ -146,7 +146,11 @@ export default function HomePage() {
       };
     };
 
-    if (!doc.startViewTransition) {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!doc.startViewTransition || prefersReducedMotion) {
       applyTheme();
       return;
     }

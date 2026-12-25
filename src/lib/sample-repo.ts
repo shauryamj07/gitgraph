@@ -30,7 +30,7 @@ export const SAMPLE_REPO_INGESTED: IngestedRepo = {
 
 export const SAMPLE_DIAGRAM: GeneratedDiagram = {
   repoSummary:
-    "GitGraph is a Next.js 15 codebase architecture studio combining GitHub/local-folder ingestion, multi-provider AI routing, React Flow + Dagre layout, Mermaid v11 live SVG editing, Shiki code inspection, and IndexedDB caching.",
+    "GitGraph is a Next.js 15 codebase architecture studio combining GitHub/local-folder ingestion, multi-provider AI routing, React Flow + Dagre layout, Mermaid v13 live SVG editing, Shiki code inspection, and IndexedDB caching.",
   mermaidCode: `flowchart LR
   classDef frontend fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#e0f2fe
   classDef backend fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#d1fae5
@@ -95,7 +95,7 @@ export const SAMPLE_DIAGRAM: GeneratedDiagram = {
       label: "Mermaid Split View",
       category: "frontend",
       filePath: "src/components/MermaidSplitView.tsx",
-      summary: "Live editable .mmd editor alongside Mermaid v11 SVG rendering with 1-shot AI syntax repair.",
+      summary: "Live editable .mmd editor alongside Mermaid v13 SVG rendering with 1-shot AI syntax repair.",
       keyFunctions: ["MermaidSplitView"],
     },
     {
@@ -143,7 +143,7 @@ export const SAMPLE_DIAGRAM: GeneratedDiagram = {
       label: "IndexedDB Cache",
       category: "database",
       filePath: "src/lib/cache.ts",
-      summary: "Persists generated diagrams in browser IndexedDB (idb-keyval) and settings in localStorage.",
+      summary: "Persists generated diagrams in browser IndexedDB (idb-keyval) and API keys in sessionStorage by default.",
       keyFunctions: ["saveCachedDiagram", "listCachedDiagrams"],
     },
   ],

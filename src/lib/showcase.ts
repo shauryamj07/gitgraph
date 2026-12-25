@@ -127,7 +127,7 @@ export const SHOWCASE_REPOS: ShowcaseRepoItem[] = [
     id: 'gitgraph',
     chipLabel: 'GitGraph',
     repoName: SAMPLE_REPO_INGESTED.repoName,
-    tagline: 'Dual-mode canvas studio, Shiki drawer, Mermaid v11 & voice tours.',
+    tagline: 'Dual-mode canvas studio, Shiki drawer, Mermaid v13 & voice tours.',
     ingested: SAMPLE_REPO_INGESTED,
     diagram: SAMPLE_DIAGRAM,
     preview: {

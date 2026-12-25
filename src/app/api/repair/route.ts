@@ -35,7 +35,7 @@ export async function POST(request: Request) {
 
     const { rawText, endpoint } = await invokeWithAutoFallback({
       messages: [
-        { role: 'system', content: 'You repair Mermaid v11 syntax and return strict JSON.' },
+        { role: 'system', content: 'You repair Mermaid v13 syntax and return strict JSON.' },
         { role: 'user', content: buildRepairPrompt(mermaidCode, errorMessage) },
       ],
       providerOverride: body.providerOverride,

@@ -449,6 +449,12 @@ export function HeroStage({
 
   return (
     <div className="min-h-dvh flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
       {/* Top Minimal Navbar over Grainy Mineral Table */}
       <header className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-4 sm:px-7">
         <div className="flex items-center gap-6 sm:gap-9">
@@ -567,7 +573,10 @@ export function HeroStage({
       </header>
 
       {/* Main Tactile Hero Slab */}
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-8 pt-1 sm:px-7">
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-8 pt-1 sm:px-7"
+      >
         <section className="gg-slab grid grid-cols-1 gap-8 rounded-[28px] p-6 sm:p-10 lg:grid-cols-[1.02fr_1.08fr] lg:items-center lg:gap-10">
           {/* Left Hero Column */}
           <div className="flex min-w-0 flex-col gap-5">
@@ -603,7 +612,7 @@ export function HeroStage({
                   }}
                   placeholder="GitHub URL or owner/repo"
                   aria-label="GitHub repository URL"
-                  className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-foreground placeholder:text-muted-foreground/70 focus:outline-none sm:text-[14px]"
+                  className="h-full min-w-0 flex-1 bg-transparent font-mono text-[13px] text-foreground placeholder:text-muted-foreground/70 focus:outline-none sm:text-[14px]"
                 />
                 <button
                   type="button"
@@ -742,7 +751,7 @@ export function HeroStage({
                 <button
                   type="button"
                   onClick={() => onOpenStudioWithShowcase(activeShowcase)}
-                  className="shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold text-[var(--gg-accent)] hover:underline"
+                  className="inline-flex min-h-6 shrink-0 items-center whitespace-nowrap font-mono text-[11px] font-semibold text-[var(--gg-accent)] hover:underline"
                 >
                   Open {activeShowcase.chipLabel} →
                 </button>
@@ -856,33 +865,33 @@ export function HeroStage({
       {/* Clean Open-Source Footer on Mineral Table */}
       <footer className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pb-6 pt-1 text-xs text-muted-foreground sm:px-7">
         <span>GitGraph · Open-source zero-cost architecture studio</span>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <button
             type="button"
             onClick={onOpenWorkspace}
-            className="hover:text-foreground"
+            className="inline-flex min-h-6 items-center hover:text-foreground"
           >
             Studio Canvas
           </button>
           <button
             type="button"
             onClick={onOpenSettings}
-            className="hover:text-foreground"
+            className="inline-flex min-h-6 items-center hover:text-foreground"
           >
-            Providers & Keys
+            Providers &amp; Keys
           </button>
           <a
             href="https://github.com/shauryamj07/gitgraph"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground"
+            className="inline-flex min-h-6 items-center hover:text-foreground"
           >
             GitHub
           </a>
-          <Link href="/privacy" className="hover:text-foreground">
+          <Link href="/privacy" className="inline-flex min-h-6 items-center hover:text-foreground">
             Privacy
           </Link>
-          <Link href="/terms" className="hover:text-foreground">
+          <Link href="/terms" className="inline-flex min-h-6 items-center hover:text-foreground">
             Terms
           </Link>
         </div>
