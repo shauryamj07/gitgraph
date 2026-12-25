@@ -42,6 +42,13 @@ Shortcut: visit **`https://gitgraph-studio.vercel.app/<owner>/<repo>`** directly
 | **`facebook/react`** | [gitgraph-studio.vercel.app/facebook/react →](https://gitgraph-studio.vercel.app/facebook/react) |
 | **`shadcn-ui/ui`** | [gitgraph-studio.vercel.app/shadcn-ui/ui →](https://gitgraph-studio.vercel.app/shadcn-ui/ui) |
 
+### Agent-Friendly Markdown & JSON Endpoints ($0, Zero Keys)
+
+Pull any public repository's Mermaid diagram, module table, and walkthrough straight into Cursor, Claude, ChatGPT, or `curl`:
+
+- **Raw Markdown Blueprint:** `https://gitgraph-studio.vercel.app/md/<owner>/<repo>`
+- **API (Markdown or JSON):** `https://gitgraph-studio.vercel.app/api/architecture?repo=<owner>/<repo>&format=json`
+
 ---
 
 ## Why This Exists
