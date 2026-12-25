@@ -31,6 +31,15 @@
 - **[Architecture Plan](./docs/plan.md)** & **[UI Spec](./docs/design.md)** — System contracts, token budgeter rules, and dark/light design tokens
 - **[Report an Issue / Feature Request](https://github.com/shauryamj07/gitgraph/issues)** — Open a bug report or share feedback
 
+### Try a Live Repo in One Click
+
+| Repository | Explore Immediately |
+| :--- | :--- |
+| **`vercel/ai`** | [Open Architecture Map →](https://gitgraph-studio.vercel.app/?repo=vercel/ai) |
+| **`fastapi/fastapi`** | [Open Architecture Map →](https://gitgraph-studio.vercel.app/?repo=fastapi/fastapi) |
+| **`facebook/react`** | [Open Architecture Map →](https://gitgraph-studio.vercel.app/?repo=facebook/react) |
+| **`shadcn-ui/ui`** | [Open Architecture Map →](https://gitgraph-studio.vercel.app/?repo=shadcn-ui/ui) |
+
 ---
 
 ## Why This Exists

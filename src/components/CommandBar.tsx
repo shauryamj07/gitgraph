@@ -14,6 +14,7 @@ import {
   Settings,
   SlidersHorizontal,
   Sparkles,
+  Star,
   Sun,
   Trash2,
 } from 'lucide-react';
@@ -494,6 +495,18 @@ export function CommandBar({
           >
             <Info className="h-3.5 w-3.5" />
           </button>
+
+          <a
+            href="https://github.com/shauryamj07/gitgraph"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star GitGraph on GitHub"
+            title="Star on GitHub"
+            className="inline-flex h-8 shrink-0 items-center rounded-md border border-border bg-background px-2.5 text-xs font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground"
+          >
+            <Star className="h-3.5 w-3.5 text-amber-500 sm:mr-1.5" />
+            <span className="hidden sm:inline">Star</span>
+          </a>
 
           <button
             type="button"

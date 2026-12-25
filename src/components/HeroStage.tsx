@@ -12,6 +12,7 @@ import {
   Loader2,
   Moon,
   Settings,
+  Star,
   Sun,
 } from 'lucide-react';
 import {
@@ -519,6 +520,17 @@ export function HeroStage({
             <span>{historyCount}</span>
           </button>
 
+          <a
+            href="https://github.com/shauryamj07/gitgraph"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star GitGraph on GitHub"
+            className="gg-key inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-foreground transition hover:text-[var(--gg-accent)] sm:px-3"
+          >
+            <Star className="h-3.5 w-3.5 text-amber-500" />
+            <span className="hidden sm:inline">Star</span>
+          </a>
+
           <button
             type="button"
             onClick={onOpenSettings}
@@ -854,6 +866,14 @@ export function HeroStage({
           >
             Providers & Keys
           </button>
+          <a
+            href="https://github.com/shauryamj07/gitgraph"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-foreground"
+          >
+            GitHub
+          </a>
           <Link href="/privacy" className="hover:text-foreground">
             Privacy
           </Link>

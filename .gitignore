@@ -43,3 +43,4 @@ next-env.d.ts
 
 # local launch checklist & promotional drafts (kept out of public repo)
 LAUNCH_CHECKLIST.md
+DEV_TO_ARTICLE.md
