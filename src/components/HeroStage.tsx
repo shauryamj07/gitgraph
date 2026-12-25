@@ -814,13 +814,13 @@ export function HeroStage({
               <p className="truncate text-xs text-muted-foreground">
                 {activeShowcase.tagline}
               </p>
-              <div className="flex shrink-0 items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-0.5">
                 <button
                   type="button"
                   aria-pressed={isAutoCycling}
                   onClick={() => setIsAutoCycling((v) => !v)}
                   className={[
-                    'mr-1 rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium transition-colors',
+                    'mr-1 inline-flex h-6 items-center rounded border px-2 font-mono text-[10px] font-medium transition-colors',
                     isAutoCycling
                       ? 'border-[var(--gg-accent)]/50 text-[var(--gg-accent)]'
                       : 'border-border text-muted-foreground hover:text-foreground',
@@ -833,14 +833,19 @@ export function HeroStage({
                     key={item.id}
                     type="button"
                     aria-label={`Preview ${item.chipLabel}`}
+                    aria-pressed={idx === activeIndex}
                     onClick={() => setActiveIndex(idx)}
-                    className={[
-                      'h-2 rounded-full transition-all',
-                      idx === activeIndex
-                        ? 'w-5 bg-[var(--gg-accent)]'
-                        : 'w-2 bg-muted-foreground/35 hover:bg-muted-foreground/60',
-                    ].join(' ')}
-                  />
+                    className="group inline-flex h-6 min-w-6 items-center justify-center rounded-full"
+                  >
+                    <span
+                      className={[
+                        'block h-2 rounded-full transition-all',
+                        idx === activeIndex
+                          ? 'w-5 bg-[var(--gg-accent)]'
+                          : 'w-2 bg-muted-foreground/40 group-hover:bg-muted-foreground/70',
+                      ].join(' ')}
+                    />
+                  </button>
                 ))}
               </div>
             </div>

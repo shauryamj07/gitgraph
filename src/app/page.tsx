@@ -1,17 +1,37 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { flushSync } from 'react-dom';
-import { toBlob } from 'html-to-image';
 import { FolderUp } from 'lucide-react';
 import { toast } from 'sonner';
-import { CodeDrawer } from '@/components/CodeDrawer';
-import { CommandBar, type GenerationStage } from '@/components/CommandBar';
-import { DiagramCanvas } from '@/components/DiagramCanvas';
+import type { GenerationStage } from '@/components/CommandBar';
 import { HeroStage } from '@/components/HeroStage';
-import { MermaidSplitView } from '@/components/MermaidSplitView';
-import { SettingsDialog } from '@/components/SettingsDialog';
-import { VoiceTour } from '@/components/VoiceTour';
+
+const CommandBar = dynamic(
+  () => import('@/components/CommandBar').then((m) => m.CommandBar),
+  { ssr: false }
+);
+const DiagramCanvas = dynamic(
+  () => import('@/components/DiagramCanvas').then((m) => m.DiagramCanvas),
+  { ssr: false }
+);
+const MermaidSplitView = dynamic(
+  () => import('@/components/MermaidSplitView').then((m) => m.MermaidSplitView),
+  { ssr: false }
+);
+const CodeDrawer = dynamic(
+  () => import('@/components/CodeDrawer').then((m) => m.CodeDrawer),
+  { ssr: false }
+);
+const SettingsDialog = dynamic(
+  () => import('@/components/SettingsDialog').then((m) => m.SettingsDialog),
+  { ssr: false }
+);
+const VoiceTour = dynamic(
+  () => import('@/components/VoiceTour').then((m) => m.VoiceTour),
+  { ssr: false }
+);
 import {
   DEFAULT_PROVIDER_SETTINGS,
   deleteCachedDiagram,
@@ -510,6 +530,7 @@ export default function HomePage() {
       activeTab === 'canvas' ? canvasExportRef.current : mermaidSvgRef.current;
     if (!target) return;
     try {
+      const { toBlob } = await import('html-to-image');
       const blob = await toBlob(target, {
         backgroundColor: isDark ? '#111620' : '#f5f8fc',
         pixelRatio: 2,
@@ -761,38 +782,42 @@ export default function HomePage() {
         </div>
       )}
 
-      <CodeDrawer
-        open={drawerOpen}
-        onOpenChange={(nextOpen) => {
-          setDrawerOpen(nextOpen);
-          if (!nextOpen) setSelectedNode(null);
-        }}
-        node={selectedNode}
-        allNodes={diagram.nodes}
-        edges={diagram.edges}
-        fileMap={ingestedRepo.fileMap}
-        patchMap={ingestedRepo.patchMap}
-        isDark={isDark}
-        onSelectNeighbor={(neighbor) => {
-          setSelectedNode(neighbor);
-          setDrawerOpen(true);
-        }}
-      />
+      {drawerOpen || selectedNode ? (
+        <CodeDrawer
+          open={drawerOpen}
+          onOpenChange={(nextOpen) => {
+            setDrawerOpen(nextOpen);
+            if (!nextOpen) setSelectedNode(null);
+          }}
+          node={selectedNode}
+          allNodes={diagram.nodes}
+          edges={diagram.edges}
+          fileMap={ingestedRepo.fileMap}
+          patchMap={ingestedRepo.patchMap}
+          isDark={isDark}
+          onSelectNeighbor={(neighbor) => {
+            setSelectedNode(neighbor);
+            setDrawerOpen(true);
+          }}
+        />
+      ) : null}
 
-      <SettingsDialog
-        open={settingsOpen}
-        onOpenChange={setSettingsOpen}
-        settings={providerSettings}
-        onSave={(next, persistKeysAcrossSessions) => {
-          setProviderSettings(next);
-          saveProviderSettings(next, persistKeysAcrossSessions);
-          toast.success(
-            persistKeysAcrossSessions
-              ? 'Settings saved in this browser.'
-              : 'Keys saved for this tab session only.'
-          );
-        }}
-      />
+      {settingsOpen ? (
+        <SettingsDialog
+          open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+          settings={providerSettings}
+          onSave={(next, persistKeysAcrossSessions) => {
+            setProviderSettings(next);
+            saveProviderSettings(next, persistKeysAcrossSessions);
+            toast.success(
+              persistKeysAcrossSessions
+                ? 'Settings saved in this browser.'
+                : 'Keys saved for this tab session only.'
+            );
+          }}
+        />
+      ) : null}
 
       {/* Ephemeral Top-Layer SVG chromatic wave ring active only during 1.65s transition */}
       <div
